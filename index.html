@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A quiet New York scene with wandering pixel Pokémon.">
+  <title>Pokémon in New York</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="sprite-data.js" defer></script>
+  <script src="camera-data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game-boy" aria-label="A Game Boy Advance showing New York">
+    <img class="shell" src="game-boy-advance-frame.svg" alt="" draggable="false">
+      <section id="scene" aria-label="New York with wandering starter Pokémon">
+
+        <div id="encounters"></div>
+
+        <div class="weather-display" role="status" aria-live="polite" aria-label="New York weather">
+          <span id="weather-city" class="weather-city">NEW YORK</span>
+          <strong id="weather-temperature">—°F</strong>
+          <span id="weather-condition">Loading…</span>
+          <span id="weather-precipitation"></span>
+          <span id="camera-location">CAMERA SCAN</span>
+        </div>
+      </section>
+    <button class="city-button city-left" type="button" aria-label="Previous city"></button>
+    <button class="city-button city-right" type="button" aria-label="Next city"></button>
+  </main>
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>
