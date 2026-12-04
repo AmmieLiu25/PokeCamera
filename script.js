@@ -1,4 +1,3 @@
-// No build tools or API keys needed. Open index.html with VS Code Live Server.
 const STARTERS = [
   [1,'bulbasaur','grass'],[4,'charmander','fire'],[7,'squirtle','water'],
   [152,'chikorita','grass'],[155,'cyndaquil','fire'],[158,'totodile','water'],
@@ -29,7 +28,6 @@ async function fetchJSON(url) {
   } finally { clearTimeout(timeout); }
 }
 
-// The same live weather drives encounters and the Pokédex's green display.
 function weatherDescription(code) {
   if (code === 0) return 'Clear sky';
   if (code === 1) return 'Mostly clear';
@@ -47,7 +45,6 @@ function weatherDescription(code) {
   return 'Unknown weather';
 }
 function displayWeather(weather, hourly) {
-  // Open-Meteo timestamps precipitation probability at the end of its hour.
   const hourEnd = weather ? hourly?.time?.findIndex(time => time > weather.time) : -1;
   const chance = hourly?.precipitation_probability?.[hourEnd];
   document.getElementById('weather-precipitation').textContent = weather
@@ -73,7 +70,6 @@ function chooseStarters(favored, previous = []) {
     if (!favored) {
       type = ['grass', 'fire', 'water'][i];
     } else if (favored === 'water') {
-      // Wet weather makes Fire starters rare.
       type = roll < .75 ? 'water' : roll < .98 ? 'grass' : 'fire';
     } else {
       type = roll < .6 ? favored : roll < .8 ? others[0] : others[1];
@@ -84,11 +80,8 @@ function chooseStarters(favored, previous = []) {
   return result;
 }
 function randomDestination() {
-  // Restrict wandering to the lower portion of the photo, rather than the sky.
   return { x: .09 + Math.random() * .82, y: .62 + Math.random() * .27 };
 }
-// Sheet rows in screen coordinates: down, down-right, right, up-right,
-// up, up-left, left, down-left. Positive dx must face right, not left.
 function directionRow(dx, dy) {
   const clockwiseFromDown = Math.atan2(dx, dy);
   return (Math.round(clockwiseFromDown / (Math.PI / 4)) + 8) % 8;
@@ -193,7 +186,6 @@ function render(delta) {
     context.clearRect(0, 0, canvas.width, canvas.height);
     context.drawImage(walker.image, frame * data.width, row * data.height,
       data.width, data.height, 0, 0, data.width, data.height);
-    // Integer scale keeps the pixel edges crisp; smaller on narrow screens.
     const scale = width < 330 ? 1 : width < 700 ? 2 : 3;
     canvas.style.width = `${data.width * scale}px`;
     canvas.style.height = `${data.height * scale}px`;
@@ -207,7 +199,6 @@ function animate(time) {
   render(delta);
   animationID = requestAnimationFrame(animate);
 }
-// No fast-forwarding after a background tab returns.
 function startAnimation() {
   if (animationID !== null) return;
   lastTime = null;
@@ -225,14 +216,12 @@ document.addEventListener('visibilitychange', syncAnimation);
 reducedMotion.addEventListener('change', syncAnimation);
 window.addEventListener('resize', () => render(0));
 
-// Keep Pokémon API calls small and cached, even though the scene has no text cards.
 async function cachePokemon(starters) {
   await Promise.allSettled(starters.map(async starter => {
     const key = `pokemon-v1-${starter.id}`;
-    try { if (localStorage.getItem(key)) return; } catch { /* storage optional */ }
+    try { if (localStorage.getItem(key)) return; } catch { }
     const pokemon = await fetchJSON(`https://pokeapi.co/api/v2/pokemon/${starter.id}/`);
-    try { localStorage.setItem(key, JSON.stringify(pokemon)); } catch { /* storage optional */ }
-    // Screen readers get the API-provided name, without adding visible labels.
+    try { localStorage.setItem(key, JSON.stringify(pokemon)); } catch { }
     const walker = walkers.find(w => w.starter.id === starter.id);
     if (walker) walker.button.setAttribute('aria-label', `${pokemon.name}. ${walker.paused ? 'Resume' : 'Pause'} walking`);
   }));
