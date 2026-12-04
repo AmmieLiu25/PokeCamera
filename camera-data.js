@@ -1,4 +1,3 @@
-// Public NYC traffic camera list from the Class 10 project.
 const NYC_CAMERAS = [
   {
     "name": "QBB @ Crescent St",
